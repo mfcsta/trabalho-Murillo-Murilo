@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `loja_volei`.`usuario` (
   `idusuario` INT NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(200) NOT NULL,
   `email` VARCHAR(100) NOT NULL,
-  `senha` VARCHAR(10) NOT NULL,
+  `senha` VARCHAR(255) NOT NULL,
   PRIMARY KEY (`idusuario`))
 ENGINE = InnoDB;
 

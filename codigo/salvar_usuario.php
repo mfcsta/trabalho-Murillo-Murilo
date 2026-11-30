@@ -9,6 +9,8 @@ $sql = "INSERT INTO usuario (nome, email, senha) VALUES ('$nome', '$email', '$se
 
 
 require_once "conexao.php";
+
 mysqli_query($conexao, $sql);
+
 header("Location: home.php");
 ?>

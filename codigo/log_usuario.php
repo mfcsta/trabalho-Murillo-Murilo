@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="salvar_usuario.php" method="post">
+    <form action="verificar_login.php" method="post">
  Nome Usuario: <br> 
   <input type="text" name="nome"> <br><br>
  Email: <br>

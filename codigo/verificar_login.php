@@ -23,11 +23,12 @@ if ($quantidade == 1) {
         $_SESSION['idusuario'] = $usuario['idusuario'];
         $_SESSION['nome'] = $usuario['nome'];
         $_SESSION['email'] = $usuario['email'];
-
         header("Location: home.php");
-    } else {
+    } 
+    else {
         header("Location: index.php");
     }
-} else {
-    header("Location: index.php");
+}
+else {
+        header("Location: index.php");
 }

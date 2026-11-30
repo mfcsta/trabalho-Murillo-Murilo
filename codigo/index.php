@@ -6,6 +6,10 @@
     <title>Document</title>
 </head>
 <body>
-    <a href="form_usuario.php">formulario de usuario<a>
+<h3>ENTRE NA LOJA!!</h3>
+    <a href="log_usuario.php">Login</a><br><br>
+<h4>NÃO TEM CONTA? CRIE AQUI!!</h4>
+    <a href="cad_usuario.php">Cadastrar<a> <br><br>
+
 </body>
 </html>

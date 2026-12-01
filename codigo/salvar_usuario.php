@@ -12,5 +12,5 @@ require_once "conexao.php";
 
 mysqli_query($conexao, $sql);
 
-header("Location: home.php");
+header("Location: index.php");
 ?>

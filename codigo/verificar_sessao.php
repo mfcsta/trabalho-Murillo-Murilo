@@ -1,6 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['idusuario'])) {
-    header("Location: home.php");
+    header("Location: index.php");
 }
 ?>

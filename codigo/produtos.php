@@ -50,6 +50,7 @@
 
             echo "<div class='produtos'>";
 
+            echo "<input type='checkbox' name='equipamento' value=idequipamento>";
             echo "<div>";
             echo "$nome";
             echo "<br>";

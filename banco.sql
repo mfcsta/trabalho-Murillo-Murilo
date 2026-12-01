@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS `loja_volei`.`equipamento` (
   `idequipamento` INT NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(100) NOT NULL,
   `descricao` VARCHAR(200) NOT NULL,
-  `preco` DECIMAL(4,2) NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL,
   PRIMARY KEY (`idequipamento`))
 ENGINE = InnoDB;
 
@@ -92,3 +92,13 @@ ENGINE = InnoDB;
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+
+
+INSERT INTO equipamento (nome, descricao, preco)
+VALUES
+('Bola de Volei', 'Bola oficial de volei para quadra', 129.90),
+('Rede de Volei', 'Rede profissional para partidas de volei', 89.90),
+('Joelheira', 'Joelheira acolchoada para protecao dos jogadores', 49.90),
+('Tenis de Volei', 'Tenis esportivo para praticar volei', 299.90),
+('Munhequeira', 'Munhequeira esportiva para absorver o suor', 19.90),
+('Meiao', 'Meiao esportivo para jogadores de volei', 29.90);

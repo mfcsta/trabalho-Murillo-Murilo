@@ -59,8 +59,6 @@
             echo $descricao;
             echo "</div>";
 
-            echo $texto;
-
             $sql3 = "SELECT avaliacao.idavaliacao, avaliacao.texto, avaliacao.data_hora, usuario.idusuario, usuario.nome
             FROM avaliacao, usuario
             WHERE idequipamento = $idequipamento
@@ -85,7 +83,7 @@
                 }
         ?>
                 <form action="salvar_avaliacao.php">
-                    <input type="text">
+                    <input type="text" name="avalie">
                     <input type="submit" value="avaliar">
                 </form>
 

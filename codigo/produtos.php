@@ -1,0 +1,100 @@
+<?php
+    require_once "verificar_sessao.php";
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            border-style: solid;
+            padding: 10px;
+        }
+
+        .produtos {
+            border-color: blue;
+        }
+
+        .produtos {
+            border-color: black;
+            margin: 10px;
+        }
+
+        .avaliacao {
+            border-color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Lista de produtos</h2>
+
+    <div class="produtos">
+        <?php
+        require_once "conexao.php";
+
+        $sql = "SELECT idequipamento, nome, descricao, preco
+        FROM equipamento
+        WHERE idequipamento;";
+
+        $resultados = mysqli_query($conexao, $sql);
+
+        while ($linha = mysqli_fetch_array($resultados)) {
+            $idequipamento = $linha['idequipamento'];
+            $nome = $linha['nome'];
+            $descricao = $linha['descricao'];
+            $preco = $linha['preco'];
+
+            echo "<div class='produtos'>";
+
+            echo "<div>";
+            echo "$nome";
+            echo "<br>";
+            echo "$preco";
+            echo "<br>";
+            echo $descricao;
+            echo "</div>";
+
+            echo $texto;
+
+            $sql3 = "SELECT avaliacao.idavaliacao, avaliacao.texto, avaliacao.data_hora, usuario.idusuario, usuario.nome
+            FROM avaliacao, usuario
+            WHERE idequipamento = $idequipamento
+            AND avaliacao.idusuario = avaliacao.idusuario
+            ORDER BY avaliacao.idavaliacao ASC;";
+
+            $avaliacao = mysqli_query($conexao, $sql3);
+
+            if (mysqli_num_rows($avaliacao) == 0) {
+                echo "<br>Esse produto não possui avaliacao.";
+            } else {
+                echo "<div class='avaliacao'>";
+                // listar avaliacao aqui
+
+                while ($avaliacao = mysqli_fetch_array($avaliacao)) {
+                    $idusuario_avaliacao = $avaliacao['idusuario'];
+                    $texto_avaliacao = $avaliacao['texto'];
+
+                    echo "<div>";
+                    echo $texto_avaliacao;
+                    echo "</div>";
+                }
+        ?>
+                <form action="salvar_avaliacao.php">
+                    <input type="text">
+                    <input type="submit" value="avaliar">
+                </form>
+
+        <?php
+                echo "</div>";
+            }
+            echo "</div>";
+        }
+        ?>
+    </div>
+</body>
+
+</html>

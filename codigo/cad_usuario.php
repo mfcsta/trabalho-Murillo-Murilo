@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-<body>
+<style>
+    .oi {
+       background-color: #FCE8D0; 
+    }
+    .jo {
+        background-color: #F1C3B3;
+    }
+</style>
+<body class="oi">
     <form action="salvar_usuario.php" method="post">
  Nome Usuario: <br> 
   <input type="text" name="nome"> <br><br>
@@ -14,7 +22,7 @@
   Senha: <br>
   <input type="text" name="senha"> <br><br>
 
-  <input type="submit" value="Cadastrar">
+  <input class="jo" type="submit" value="Cadastrar">
     </form>
 </body>
 </html>

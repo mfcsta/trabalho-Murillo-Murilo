@@ -26,11 +26,17 @@
         .avaliacao {
             border-color: green;
         }
+        .ko {
+            background-color: #FFF6D6;
+        }
+        .go {
+            color: #D2696b;
+        }
     </style>
-</head>
+</head >
 
-<body>
-    <h2>Lista de produtos</h2>
+<body class="ko">
+    <h2 class="go">Lista de produtos</h2>
 
     <div class="produtos">
         <?php

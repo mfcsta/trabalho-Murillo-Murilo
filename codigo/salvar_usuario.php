@@ -13,4 +13,3 @@ require_once "conexao.php";
 mysqli_query($conexao, $sql);
 
 header("Location: index.php");
-?>

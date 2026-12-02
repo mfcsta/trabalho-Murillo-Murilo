@@ -73,7 +73,7 @@ require_once "verificar_sessao.php";
             $sql3 = "SELECT avaliacao.idavaliacao, avaliacao.texto, avaliacao.data_hora, usuario.idusuario, usuario.nome
             FROM avaliacao, usuario
             WHERE idequipamento = $idequipamento
-            AND avaliacao.idusuario = avaliacao.idusuario
+            AND avaliacao.idusuario = usuario.idusuario
             ORDER BY avaliacao.idavaliacao ASC;";
 
             $avaliacao = mysqli_query($conexao, $sql3);
@@ -84,23 +84,24 @@ require_once "verificar_sessao.php";
                 echo "<div class='avaliacao'>";
                 // listar avaliacao aqui
 
-                while ($avaliacao = mysqli_fetch_array($avaliacao)) {
-                    $idusuario_avaliacao = $avaliacao['idusuario'];
-                    $texto_avaliacao = $avaliacao['texto'];
+                while ($avaliacoes = mysqli_fetch_array($avaliacao)) {
+                    $idusuario_avaliacao = $avaliacoes['idusuario'];
+                    $texto_avaliacoes = $avaliacoes['texto'];
 
                     echo "<div>";
-                    echo $texto_avaliacao;
+                    echo $texto_avaliacoes;
                     echo "</div>";
                 }
         ?>
-                <form action="salvar_avaliacao.php">
-                    <input type="text" name="avalie">
-                    <input type="submit" value="avaliar">
-                </form>
-
-        <?php
+            <?php
                 echo "</div>";
-            }
+            } ?>
+            <form action="salvar_avaliacao.php" method="POST">
+                <input type="text" name="avalia">
+                <input type="hidden" name="idequipamento" value="<?php echo $idequipamento; ?>">
+                <input type="submit" value="avaliar">
+            </form>
+        <?php
             echo "</div>";
         }
         ?>

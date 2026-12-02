@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS `loja_volei`.`equipamento` (
   `nome` VARCHAR(100) NOT NULL,
   `descricao` VARCHAR(200) NOT NULL,
   `preco` DECIMAL(10,2) NOT NULL,
+  `foto` VARCHAR(255) NOT NULL,
   PRIMARY KEY (`idequipamento`))
 ENGINE = InnoDB;
 
@@ -94,11 +95,11 @@ SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
 
-INSERT INTO equipamento (nome, descricao, preco)
+INSERT INTO equipamento (nome, descricao, preco, foto)
 VALUES
-('Bola de Volei', 'Bola oficial de volei para quadra', 129.90),
-('Rede de Volei', 'Rede profissional para partidas de volei', 89.90),
-('Joelheira', 'Joelheira acolchoada para protecao dos jogadores', 49.90),
-('Tenis de Volei', 'Tenis esportivo para praticar volei', 299.90),
-('Munhequeira', 'Munhequeira esportiva para absorver o suor', 19.90),
-('Meiao', 'Meiao esportivo para jogadores de volei', 29.90);
+('Bola de Volei', 'Bola oficial de volei para quadra', 129.90, 'imagens/bola_volei.jpg'),
+('Rede de Volei', 'Rede profissional para partidas de volei', 89.90, 'imagens/rede_volei.jpg'),
+('Joelheira', 'Joelheira acolchoada para protecao dos jogadores', 49.90, 'imagens/joelheira_volei.jpg'),
+('Tenis de Volei', 'Tenis esportivo para praticar volei', 299.90, 'imagens/tenis_volei.jpg'),
+('Munhequeira', 'Munhequeira esportiva para absorver o suor', 19.90, 'imagens/munhequeira_volei.jpg'),
+('Meiao', 'Meiao esportivo para jogadores de volei', 29.90, 'imagens/meiao_volei.jpg');

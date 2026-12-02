@@ -2,7 +2,7 @@
 require_once "verificar_sessao.php";
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
@@ -59,10 +59,8 @@ require_once "verificar_sessao.php";
 
             echo "<div class='produtos'>";
 
-            echo "<form method='POST' action='carrinho.php'>";
 
-
-            echo "<input type='checkbox' name='equipamento[]' value='$idequipamento'>";
+            echo "<input type='checkbox' name='equipamento[]' value='$idequipamento' form='form_carrinho'>";
 
             echo "<div>";
             echo "<img src='imagens/$foto' width='100px' height='100px'>";
@@ -89,7 +87,7 @@ require_once "verificar_sessao.php";
                 echo "<br>Esse produto não possui avaliacao.";
             } else {
                 echo "<div class='avaliacao'>";
-                // listar avaliacao aqui
+
 
                 while ($avaliacoes = mysqli_fetch_array($avaliacao)) {
                     $idusuario_avaliacao = $avaliacoes['idusuario'];
@@ -112,11 +110,14 @@ require_once "verificar_sessao.php";
             echo "</div>";
         }
 
-            echo "<br>";
+        echo "<br>";
 
-            echo "<input type='submit' value='Enviar para o carrinho'>";
+        echo "<form id='form_carrinho' action='carrinho.php' method='POST'>";
 
-            echo "</form>";
+
+        echo "<input type='submit' value='Adicionar ao carrinho'>";
+
+        echo "</form>";
         ?>
     </div>
 </body>

@@ -24,7 +24,7 @@ require_once "verificar_sessao.php";
         }
 
         .avaliacao {
-            border-color: green;
+            border-color: black;
         }
 
         .ko {

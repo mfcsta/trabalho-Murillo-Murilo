@@ -56,28 +56,32 @@ require_once "verificar_sessao.php";
                 $preco = $dados['preco'];
                 $descricao = $dados['descricao'];
 
-                echo "<div>";
 
-                echo "<img src='imagens/$foto' width='100px' height='100px'>";
-                echo "<br>";
-                echo "<p class='negrito'>$nome</p>";
-                echo "<br>";
-                echo "<p class='popo'>R$$preco</p>";
-                echo "<br>";
-                echo "$descricao";
+                    echo "<input type='checkbox' name='equipamento[]' value='$idequipamento' form='finalizar_pedido'>";
 
-                echo "</div>";
-                echo "<hr>";
+                    echo "<div>";
+                    echo "<img src='imagens/$foto' width='100px' height='100px'>";
+                    echo "<br>";
+                    echo "<p class='negrito'>$nome</p>";
+                    echo "<br>";
+                    echo "<p class='popo'>R$$preco</p>";
+                    echo "<br>";
+                    echo "$descricao";
+
+                    echo "</div>";
+                    echo "<hr>";
             }
-
+                    echo "<br>";
             $i++;
         }
+                echo "<form id='finalizar_pedido' action='finalizar_pedido.php' method='POST'>";
+                echo "<input type='submit' value='Finalizar pedido'>";
+                echo "</form>";
     } else {
 
         echo "Nenhum produto selecionado.";
     }
     ?>
-
 
 </body>
 

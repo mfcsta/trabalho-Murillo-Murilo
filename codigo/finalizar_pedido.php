@@ -79,12 +79,20 @@ if (isset($_POST['confirmar'])) {
 
     while ($i < count($equipamentos)) {
 
+<<<<<<< Updated upstream
         $idequipamentos = $equipamentos[$i];
         $idusuario = $usuario[$i];
 
         $sql = "INSERT INTO compra
                 (idequipamento, idusuario)
                 VALUES ($idequipamento, $idusuario)";
+=======
+        $id = $equipamentos[$i];
+
+        $sql = "INSERT INTO compra
+                (idequipamento, idusuario)
+                VALUES ($id, $idusuario)";
+>>>>>>> Stashed changes
 
         mysqli_query($conexao, $sql);
 

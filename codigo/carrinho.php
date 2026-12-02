@@ -1,5 +1,5 @@
 <?php
-
+require_once "verificar_sessao.php";
 require_once "conexao.php";
 
 if (isset($_POST['equipamento'])) {
@@ -10,7 +10,7 @@ if (isset($_POST['equipamento'])) {
 
     while ($i < count($equipamentos)) {
 
-        $id = $equipamentos[$i];
+        $idequipamento = $equipamentos[$i];
 
         $sql = "SELECT * FROM equipamento WHERE idequipamento = '$idequipamento'";
 

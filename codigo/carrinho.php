@@ -1,5 +1,6 @@
 <?php
 require_once "verificar_sessao.php";
+require_once "conexao.php";
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -31,55 +32,41 @@ require_once "verificar_sessao.php";
 </head>
 
 <body>
+    <h2>Seu Carrinho</h2>
+
     <?php
-
-    require_once "conexao.php";
-
-    if (isset($_POST['equipamento'])) {
-
+    if (isset($_POST['equipamento']) && !empty($_POST['equipamento'])) {
         $equipamentos = $_POST['equipamento'];
-
-        $i = 0;
-
-        while ($i < count($equipamentos)) {
-
-            $idequipamento = $equipamentos[$i];
-
+        
+        echo "<form action='finalizar_pedido.php' method='POST'>";
+        
+        foreach ($equipamentos as $idequipamento) {
             $sql = "SELECT * FROM equipamento WHERE idequipamento = '$idequipamento'";
-
             $resultado = mysqli_query($conexao, $sql);
-
+            
             while ($dados = mysqli_fetch_array($resultado)) {
-
                 $foto = $dados['foto'];
                 $nome = $dados['nome'];
                 $preco = $dados['preco'];
                 $descricao = $dados['descricao'];
 
+                echo "<div class='produtos'>";
 
-                    echo "<input type='checkbox' name='equipamento[]' value='$idequipamento' form='finalizar_pedido'>";
-
-                    echo "<div>";
-                    echo "<img src='imagens/$foto' width='100px' height='100px'>";
-                    echo "<br>";
-                    echo "<p class='negrito'>$nome</p>";
-                    echo "<br>";
-                    echo "<p class='popo'>R$$preco</p>";
-                    echo "<br>";
-                    echo "$descricao";
-
-                    echo "</div>";
-                    echo "<hr>";
+                echo "<input type='checkbox' name='equipamento[]' value='$idequipamento' checked>";
+                echo "<img src='imagens/$foto' width='100px' height='100px'><br>";
+                echo "<p class='negrito'>$nome</p><br>";
+                echo "<p class='popo'>R$$preco</p><br>";
+                echo "$descricao";
+                echo "</div>";
+                echo "<hr>";
             }
-                    echo "<br>";
-            $i++;
         }
-                echo "<form id='finalizar_pedido' action='finalizar_pedido.php' method='POST'>";
-                echo "<input type='submit' value='Finalizar pedido'>";
-                echo "</form>";
+        
+        echo "<input type='submit' value='Finalizar pedido'>";
+        echo "</form>";
+        
     } else {
-
-        echo "Nenhum produto selecionado.";
+        echo "<p>Nenhum produto selecionado ou carrinho vazio.</p>";
     }
     ?>
 

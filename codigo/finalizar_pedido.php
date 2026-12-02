@@ -9,6 +9,11 @@ require_once "verificar_sessao.php";
 <head>
     <meta charset="UTF-8">
     <title>Finalizar Pedido</title>
+    <style>
+        body {
+            background-color: #F2E4D1;
+        }
+    </style>
 </head>
 
 <body>
@@ -17,93 +22,31 @@ require_once "verificar_sessao.php";
 
 <?php
 
-$total = 0;
 
-if (isset($_POST['equipamento'])) {
+    if (isset($_SESSION['idusuario']) && isset($_POST['equipamento'])) {
+        $idusuario = $_SESSION['idusuario'];
+        $equipamentos = $_POST['equipamento'];
 
-    $equipamentos = $_POST['equipamento'];
+        $sucesso = true;
 
-    $i = 0;
 
-    while ($i < count($equipamentos)) {
-
-        $idequipamento = $equipamentos[$i];
-
-        $sql = "SELECT * FROM equipamento
-                WHERE idequipamento = $idequipamento";
-
-        $resultado = mysqli_query($conexao, $sql);
-
-        $produto = mysqli_fetch_assoc($resultado);
-
-        if ($produto != null) {
-            echo "<img src='imagens/{$produto['foto']}' alt='Foto do Equipamento' width='150'>";
-            echo "<br>";
-            echo "<strong>Produto:</strong>" . $produto['nome'] . "<br>";
-            echo "<strong>Descrição:</strong>" . $produto['descricao'] . "<br>";
-            echo "<strong>Preço: R$ </strong>" . number_format($produto['preco'], 2,',', '.') . "<br>";
-            echo "<hr>";
-            
-            $total = $total + $produto['preco'];
+        foreach ($equipamentos as $idequipamento) {
+            $sql = "INSERT INTO compra (idusuario, idequipamento) VALUES ('$idusuario', '$idequipamento')";
+            if (!mysqli_query($conexao, $sql)) {
+                $sucesso = false;
+            }
         }
 
-    echo "<form method='POST'>";
+        if ($sucesso) {
+            echo "<h2>Pedido Finalizado com Sucesso!</h2>";
+            echo "<p>Todos os seus itens foram salvos no pedido.</p>";
+        } else {
+            echo "<p>Erro ao salvar alguns itens do pedido.</p>";
+        }
 
-    $i = 0;
-
-    while ($i < count($equipamentos)) {
-
-        echo "<input type='hidden' name='equipamento[]'
-        value='" . $equipamentos[$i] . "'>";
-
-        $i = $i + 1;
-
+    } else {
+        echo "<p>Erro: Usuário não logado ou nenhum produto enviado.</p>";
     }
-
-    echo "<input type='submit' name='confirmar'
-    value='Confirmar pedido'>";
-
-    echo "</form>";
-    }
-} else {
-
-    echo "Nenhum produto selecionado.";
-
-}
-
-if (isset($_POST['confirmar'])) {
-
-    $equipamentos = $_POST['equipamento'];
-
-    $i = 0;
-
-    while ($i < count($equipamentos)) {
-
-<<<<<<< Updated upstream
-        $idequipamentos = $equipamentos[$i];
-        $idusuario = $usuario[$i];
-
-        $sql = "INSERT INTO compra
-                (idequipamento, idusuario)
-                VALUES ($idequipamento, $idusuario)";
-=======
-        $id = $equipamentos[$i];
-
-        $sql = "INSERT INTO compra
-                (idequipamento, idusuario)
-                VALUES ($id, $idusuario)";
->>>>>>> Stashed changes
-
-        mysqli_query($conexao, $sql);
-
-        $i = $i + 1;
-
-    }
-
-    echo "Pedido realizado com sucesso!";
-
-}
-
 ?>
 
 </body>

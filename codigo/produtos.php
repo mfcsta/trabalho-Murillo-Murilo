@@ -65,7 +65,7 @@ require_once "verificar_sessao.php";
             echo "<div class='produtos'>";
 
 
-            echo "<input type='checkbox' name='equipamento[]' value='$idequipamento' form='form_carrinho'>";
+            echo "<input type='checkbox' name='equipamento[]' value='" . $idequipamento . "' form='form_carrinho'>";
 
             echo "<div>";
             echo "<img src='imagens/$foto' width='100px' height='100px'>";

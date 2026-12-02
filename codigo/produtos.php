@@ -59,7 +59,11 @@ require_once "verificar_sessao.php";
 
             echo "<div class='produtos'>";
 
-            echo "<input type='checkbox' name='equipamento' value=idequipamento>";
+            echo "<form method='POST' action='carrinho.php'>";
+
+
+            echo "<input type='checkbox' name='equipamento[]' value='$idequipamento'>";
+
             echo "<div>";
             echo "<img src='imagens/$foto' width='100px' height='100px'>";
             echo "<br>";
@@ -67,8 +71,11 @@ require_once "verificar_sessao.php";
             echo "<br>";
             echo "$preco";
             echo "<br>";
-            echo $descricao;
+            echo "$descricao";
             echo "</div>";
+
+
+
 
             $sql3 = "SELECT avaliacao.idavaliacao, avaliacao.texto, avaliacao.data_hora, usuario.idusuario, usuario.nome
             FROM avaliacao, usuario
@@ -103,6 +110,12 @@ require_once "verificar_sessao.php";
             }
             echo "</div>";
         }
+
+            echo "<br>";
+
+            echo "<input type='submit' value='Enviar para o carrinho'>";
+
+            echo "</form>";
         ?>
     </div>
 </body>

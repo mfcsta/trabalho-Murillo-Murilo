@@ -34,11 +34,16 @@ require_once "verificar_sessao.php";
         .go {
             color: #D2696b;
         }
+
+        .jiji {
+            color: #D2696b;
+        }
     </style>
 </head>
 
 <body class="ko">
-    <h2 class="go">Lista de produtos</h2>
+    <h2 class="go">Lista de produtos</h2> <br>
+    <a class="jiji" href="pesquisar_produto.php">Pesquisar Produtos</a>
 
     <div class="produtos">
         <?php

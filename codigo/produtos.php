@@ -1,5 +1,5 @@
 <?php
-    require_once "verificar_sessao.php";
+require_once "verificar_sessao.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,14 +26,16 @@
         .avaliacao {
             border-color: green;
         }
+
         .ko {
             background-color: #FFF6D6;
         }
+
         .go {
             color: #D2696b;
         }
     </style>
-</head >
+</head>
 
 <body class="ko">
     <h2 class="go">Lista de produtos</h2>
@@ -42,7 +44,7 @@
         <?php
         require_once "conexao.php";
 
-        $sql = "SELECT idequipamento, nome, descricao, preco
+        $sql = "SELECT idequipamento, nome, descricao, preco, foto
         FROM equipamento
         WHERE idequipamento;";
 
@@ -53,11 +55,14 @@
             $nome = $linha['nome'];
             $descricao = $linha['descricao'];
             $preco = $linha['preco'];
+            $foto = $linha['foto'];
 
             echo "<div class='produtos'>";
 
             echo "<input type='checkbox' name='equipamento' value=idequipamento>";
             echo "<div>";
+            echo "<img src='imagens/$foto' width='100px' height='100px'>";
+            echo "<br>";
             echo "$nome";
             echo "<br>";
             echo "$preco";

@@ -97,9 +97,9 @@ SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
 INSERT INTO equipamento (nome, descricao, preco, foto)
 VALUES
-('Bola de Volei', 'Bola oficial de volei para quadra', 129.90, 'imagens/bola_volei.jpg'),
-('Rede de Volei', 'Rede profissional para partidas de volei', 89.90, 'imagens/rede_volei.jpg'),
-('Joelheira', 'Joelheira acolchoada para protecao dos jogadores', 49.90, 'imagens/joelheira_volei.jpg'),
-('Tenis de Volei', 'Tenis esportivo para praticar volei', 299.90, 'imagens/tenis_volei.jpg'),
-('Munhequeira', 'Munhequeira esportiva para absorver o suor', 19.90, 'imagens/munhequeira_volei.jpg'),
-('Meiao', 'Meiao esportivo para jogadores de volei', 29.90, 'imagens/meiao_volei.jpg');
+('Bola de Volei', 'Bola oficial de volei para quadra', 129.90, 'bola_volei.jpeg'),
+('Rede de Volei', 'Rede profissional para partidas de volei', 89.90, 'rede_volei.jpeg'),
+('Joelheira', 'Joelheira acolchoada para protecao dos jogadores', 49.90, 'joelheira_volei.jpeg'),
+('Tenis de Volei', 'Tenis esportivo para praticar volei', 299.90, 'tenis_volei.jpeg'),
+('Munhequeira', 'Munhequeira esportiva para absorver o suor', 19.90, 'munhequeira_volei.jpeg'),
+('Meiao', 'Meiao esportivo para jogadores de volei', 29.90, 'meiao_volei.jpeg');
